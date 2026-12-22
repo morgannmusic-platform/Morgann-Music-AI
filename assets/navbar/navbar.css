@@ -1,0 +1,191 @@
+:root {
+    --nb-top-theme: #FFF5CF;
+    --nb-scroll-theme: #FFF5CF;
+    --nb-glass-bg: #d6c88d9d;
+    --nb-border: #c0ac5dd6;
+    --nb-text: #131F16;
+    --nb-pill-hover: #76497f4a;
+    --nb-active-bg: #76497F;
+    --nb-active-text: #FFF5CF;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --nb-top-theme: #2F2234;
+        --nb-scroll-theme: #2F2234;
+        --nb-glass-bg: #4a3552b3;
+        --nb-border: #e2a9f147;
+        --nb-text: #FFF5CF;
+        --nb-pill-hover: #e2a9f133;
+        --nb-active-bg: #FBDE59;
+        --nb-active-text: #2F2234;
+    }
+}
+
+.navbar- {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 1200px;
+    border-radius: 50px;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1000;
+}
+
+.navbar-.scrolled {
+    top: 12px;
+    background: var(--nb-glass-bg);
+    border-color: var(--nb-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar- nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+}
+
+.navbar- .logo a {
+    display: flex;
+    align-items: center;
+}
+
+.navbar- .logo img {
+    height: 36px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.navbar- .logo img:hover {
+    transform: scale(1.03);
+}
+
+.navbar- ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar- ul li a {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: var(--nb-text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.navbar- ul li a:hover {
+    background: var(--nb-pill-hover);
+}
+
+.navbar- ul li a.active {
+    background: var(--nb-active-bg);
+    color: var(--nb-active-text);
+}
+
+/* Bouton Hamburger Animé */
+.navbar- .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--nb-border);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.navbar- .menu-toggle .bar {
+    width: 18px;
+    height: 2px;
+    background-color: var(--nb-text);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.navbar- .menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.navbar- .menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar- .menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .navbar- {
+        top: 12px;
+        width: calc(100% - 24px);
+    }
+
+    .navbar- nav {
+        padding: 8px 16px;
+    }
+
+    .navbar- .logo img {
+        height: 32px;
+    }
+
+    .navbar- .menu-toggle {
+        display: flex;
+    }
+
+    .navbar- ul {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        background: var(--nb-glass-bg);
+        border: 1px solid var(--nb-border);
+        border-radius: 24px;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .navbar- ul.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: all;
+    }
+
+    .navbar- ul li a {
+        display: block;
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 11.5pt;
+    }
+}
